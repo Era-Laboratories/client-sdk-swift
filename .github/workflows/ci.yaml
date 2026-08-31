@@ -251,8 +251,10 @@ jobs:
   check-changes:
     name: Check Changes
     if: github.event_name == 'pull_request'
-    # checkout + git diff + PR comment, no toolchain — GATE (ERA-10328 phase 3)
-    runs-on: ${{ fromJSON(vars.GATE_RUNS_ON || '"ubuntu-latest"') }}
+    # hosted-runner-ok: PUBLIC fork-reachable repo — org runner-class vars must
+    # never route fork PRs onto org self-hosted runners (the ERA-6059 class;
+    # same carve-out as era-sdk/era-sdk-typescript). ERA-10328 phase 3.
+    runs-on: ubuntu-latest
     permissions:
       contents: read
       pull-requests: write
